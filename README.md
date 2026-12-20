@@ -1,6 +1,6 @@
 # k-image-psd
 
-K1414 · 分层图片读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1414 · 分层图片读取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K Adobe PSD/PSB (8BPS) 26 字节头与图层记录校验器，验证版本(1/2)、通道数(1..56)、位深(1/8/16/32)及可见图层统计。
 
@@ -11,7 +11,7 @@ K1414 · 分层图片读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import image_psd;`：
 
 ```sh
-k add kense-labs/k-image-psd --version "^0.1.0"
+k add kense-labs/k-image-psd --version "^0.1.1"
 k lock
 k audit
 ```

@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `e968294039798c229657977fccf26fc1ac5682e4`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `bd99285954b53b74e4c3ee0a53b910b1aa1c7fdf`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为纯 K Adobe PSD/PSB (8BPS) 26 字节头与图层记录校验器，验证版本(1/2)、通道数(1..56)、位深(1/8/16/32)及可见图层统计。
 - [独立判据及枚举](model.k) 生成 36 个观察值，期望为真的有 8 个，为假的有 28 个。
 - 输入边界为版本、位深、通道数与图层可见性掩码共 32 组 PSD 验证。
-- 契约文件 SHA-256 为 `f54d991ddbc4e0c33de102545e80612586fcf4a7bb1b3e39676fe3f0bccf1cdc`。
+- 契约文件 SHA-256 为 `7e7318b4aa3d5763f27e1af0ae0ad5121dd9ce4893d229e56f4a6146c8b3eeb4`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if !core::valid_depth(depth) || channels < 1 || channels > 56 {` 改为 `    if channels < 1 || channels > 56 {` 后，第 5 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if !image_psd_core::valid_depth(depth) || channels < 1 || channels > 56 {` 改为 `    if channels < 1 || channels > 56 {` 后，第 5 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
