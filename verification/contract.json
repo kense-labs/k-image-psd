@@ -2,7 +2,7 @@
   "scope": "纯 K Adobe PSD/PSB (8BPS) 26 字节头与图层记录校验器，验证版本(1/2)、通道数(1..56)、位深(1/8/16/32)及可见图层统计。",
   "domain": "版本、位深、通道数与图层可见性掩码共 32 组 PSD 验证。",
   "mutant": [
-    "    if !core::valid_depth(depth) || channels < 1 || channels > 56 {",
+    "    if !image_psd_core::valid_depth(depth) || channels < 1 || channels > 56 {",
     "    if channels < 1 || channels > 56 {"
   ]
 }

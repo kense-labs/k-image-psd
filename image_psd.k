@@ -1,7 +1,7 @@
 namespace image_psd;
 
 import std;
-import .internal.core;
+import .internal.image_psd_core;
 
 struct PsdLayers {
     ok:             bool = false,
@@ -25,30 +25,30 @@ fn psd_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn build_psd_fixture(version: i64, channels: i64, height: i64, width: i64, depth: i64, color_mode: i64, layer_count: i64, vis_mask: i64) -> u8[>..] {
-    return core::build_psd(version, channels, height, width, depth, color_mode, layer_count, vis_mask);
+    return image_psd_core::build_psd(version, channels, height, width, depth, color_mode, layer_count, vis_mask);
 }
 
 fn list_layers(data: const u8[:]) -> PsdLayers {
     if data.len < 28 || data[0] != 56 || data[1] != 66 || data[2] != 80 || data[3] != 83 {
         return PsdLayers { ok: false, rc: 1, .. };
     }
-    let version = core::u16_be(data, 4);
+    let version = image_psd_core::u16_be(data, 4);
     if version != 1 && version != 2 {
         return PsdLayers { ok: false, rc: 1, .. };
     }
-    let channels = core::u16_be(data, 12);
-    let height = core::u32_be(data, 14);
-    let width = core::u32_be(data, 18);
-    let depth = core::u16_be(data, 22);
-    let color_mode = core::u16_be(data, 24);
-    if !core::valid_depth(depth) || channels < 1 || channels > 56 {
+    let channels = image_psd_core::u16_be(data, 12);
+    let height = image_psd_core::u32_be(data, 14);
+    let width = image_psd_core::u32_be(data, 18);
+    let depth = image_psd_core::u16_be(data, 22);
+    let color_mode = image_psd_core::u16_be(data, 24);
+    if !image_psd_core::valid_depth(depth) || channels < 1 || channels > 56 {
         return PsdLayers { ok: false, rc: 2, .. };
     }
     let max_dim: i64 = if version == 2 { 300000 } else { 30000 };
     if width <= 0 || height <= 0 || width > max_dim || height > max_dim || color_mode > 9 {
         return PsdLayers { ok: false, rc: 3, .. };
     }
-    let lc = core::u16_be(data, 26);
+    let lc = image_psd_core::u16_be(data, 26);
     if 28 + lc > data.len {
         return PsdLayers { ok: false, rc: 4, .. };
     }

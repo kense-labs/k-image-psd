@@ -1,4 +1,4 @@
-namespace core;
+namespace image_psd_core;
 
 import std;
 
