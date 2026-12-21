@@ -15,7 +15,7 @@ struct PsdLayers {
     visible_layers: i64  = 0,
 }
 
-fn psd_diagnostic(rc: i64) -> const u8[:] {
+inline fn psd_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_8bps_header"; }
     if rc == 2 { return "unsupported_depth_or_channels"; }
@@ -24,11 +24,11 @@ fn psd_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn build_psd_fixture(version: i64, channels: i64, height: i64, width: i64, depth: i64, color_mode: i64, layer_count: i64, vis_mask: i64) -> u8[>..] {
+inline fn build_psd_fixture(version: i64, channels: i64, height: i64, width: i64, depth: i64, color_mode: i64, layer_count: i64, vis_mask: i64) -> u8[>..] {
     return image_psd_core::build_psd(version, channels, height, width, depth, color_mode, layer_count, vis_mask);
 }
 
-fn list_layers(data: const u8[:]) -> PsdLayers {
+inline fn list_layers(data: const u8[:]) -> PsdLayers {
     if data.len < 28 || data[0] != 56 || data[1] != 66 || data[2] != 80 || data[3] != 83 {
         return PsdLayers { ok: false, rc: 1, .. };
     }
@@ -54,8 +54,9 @@ fn list_layers(data: const u8[:]) -> PsdLayers {
     }
     var vis: i64 = 0;
     for i in 0..lc {
-        let flags = data[28 + i] as i64;
-        if ((flags / 2) % 2) == 0 {
+        let k = 28 + i;
+        let flags: i64 = if k >= 0 && k < data.len { data[k] } else { 0 };
+        if ((flags >> 1) & 1) == 0 {
             vis += 1;
         }
     }
